@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      # Збірка в Release, а не Debug: саме так проект публікується,
+      # і саме тут вилізуть помилки, яких немає в Debug.
+      - name: Build
+        run: dotnet build -c Release --no-restore
+
+      # Тестів тут немає навмисно. Усі 53 тести піднімають справжній MS SQL
+      # і тримаються на його кодах помилок 2601/2627 - на раннері без
+      # SQL Server вони впадуть не через наш код. Запускати локально:
+      # dotnet test (див. docs/RUNBOOK.md, розділ 8).

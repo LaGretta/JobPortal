@@ -42,9 +42,7 @@ public class ApiFactory : WebApplicationFactory<Program>
         Set("Jwt__AccessTokenMinutes", "15");
         Set("Jwt__RefreshTokenDays", "7");
 
-        Set("BlobStorage__ConnectionString",
-            "DefaultEndpointsProtocol=https;AccountName=test;AccountKey=dGVzdA==;EndpointSuffix=core.windows.net");
-        Set("BlobStorage__ContainerName", "tests");
+        Set("FileStorage__RootPath", Path.Combine(Path.GetTempPath(), "jobportal-tests"));
 
         Set("Email__Host", "localhost");
         Set("Email__Port", "25");

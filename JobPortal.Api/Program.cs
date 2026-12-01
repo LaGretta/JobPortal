@@ -116,6 +116,16 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    // Створюємо сховище одразу: якщо папку не вдасться створити,
+    // застосунок не підніметься, а не впаде на першому резюме.
+    scope.ServiceProvider.GetRequiredService<IFileStorage>();
+
+    await AdminSeeder.SeedAsync(scope.ServiceProvider, CancellationToken.None);
+}
 // Адмін створюється при старті, якщо його ще нема. Ідемпотентно:
 // другий запуск нічого не міняє.
 await using (var scope = app.Services.CreateAsyncScope())
